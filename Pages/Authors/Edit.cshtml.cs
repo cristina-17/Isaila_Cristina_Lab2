@@ -21,7 +21,7 @@ namespace Isaila_Cristina_Lab2.Pages
         }
 
         [BindProperty]
-        public Author Authors { get; set; } = default!;
+        public Author Author { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -30,12 +30,12 @@ namespace Isaila_Cristina_Lab2.Pages
                 return NotFound();
             }
 
-            var authors =  await _context.Authors.FirstOrDefaultAsync(m => m.ID == id);
-            if (authors == null)
+            var author =  await _context.Authors.FirstOrDefaultAsync(m => m.ID == id);
+            if (author == null)
             {
                 return NotFound();
             }
-            Authors = authors;
+            Author = author;
             return Page();
         }
 
@@ -48,7 +48,7 @@ namespace Isaila_Cristina_Lab2.Pages
                 return Page();
             }
 
-            _context.Attach(Authors).State = EntityState.Modified;
+            _context.Attach(Author).State = EntityState.Modified;
 
             try
             {
@@ -56,7 +56,7 @@ namespace Isaila_Cristina_Lab2.Pages
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!AuthorsExists(Authors.ID))
+                if (!AuthorExists(Author.ID))
                 {
                     return NotFound();
                 }
@@ -69,7 +69,7 @@ namespace Isaila_Cristina_Lab2.Pages
             return RedirectToPage("./Index");
         }
 
-        private bool AuthorsExists(int id)
+        private bool AuthorExists(int id)
         {
             return _context.Authors.Any(e => e.ID == id);
         }

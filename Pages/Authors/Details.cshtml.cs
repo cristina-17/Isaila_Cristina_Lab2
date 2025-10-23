@@ -8,18 +8,18 @@ using Microsoft.EntityFrameworkCore;
 using Isaila_Cristina_Lab2.Data;
 using Isaila_Cristina_Lab2.Models;
 
-namespace Isaila_Cristina_Lab2.Pages
+namespace Isaila_Cristina_Lab2.Pages.Authors
 {
     public class DetailsModel : PageModel
     {
-        private readonly Isaila_Cristina_Lab2.Data.Isaila_Cristina_Lab2Context _context;
+        private readonly Isaila_Cristina_Lab2Context _context;
 
-        public DetailsModel(Isaila_Cristina_Lab2.Data.Isaila_Cristina_Lab2Context context)
+        public DetailsModel(Isaila_Cristina_Lab2Context context)
         {
             _context = context;
         }
 
-        public Author Authors { get; set; } = default!;
+        public Author Author { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -28,14 +28,14 @@ namespace Isaila_Cristina_Lab2.Pages
                 return NotFound();
             }
 
-            var authors = await _context.Authors.FirstOrDefaultAsync(m => m.ID == id);
-            if (authors == null)
+            var author = await _context.Authors.FirstOrDefaultAsync(m => m.ID == id);
+            if (author == null)
             {
                 return NotFound();
             }
             else
             {
-                Authors = authors;
+                Author = author;
             }
             return Page();
         }

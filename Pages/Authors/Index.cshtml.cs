@@ -8,22 +8,22 @@ using Microsoft.EntityFrameworkCore;
 using Isaila_Cristina_Lab2.Data;
 using Isaila_Cristina_Lab2.Models;
 
-namespace Isaila_Cristina_Lab2.Pages
+namespace Isaila_Cristina_Lab2.Pages.Authors
 {
     public class IndexModel : PageModel
     {
-        private readonly Isaila_Cristina_Lab2.Data.Isaila_Cristina_Lab2Context _context;
+        private readonly Isaila_Cristina_Lab2Context _context;
 
-        public IndexModel(Isaila_Cristina_Lab2.Data.Isaila_Cristina_Lab2Context context)
+        public IndexModel(Isaila_Cristina_Lab2Context context)
         {
             _context = context;
         }
 
-        public IList<Author> Authors { get;set; } = default!;
+        public IList<Author> Author { get;set; } = default!;
 
         public async Task OnGetAsync()
         {
-            Authors = await _context.Authors.ToListAsync();
+            Author = await _context.Authors.ToListAsync();
         }
     }
 }

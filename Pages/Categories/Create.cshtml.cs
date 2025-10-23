@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Isaila_Cristina_Lab2.Data;
 using Isaila_Cristina_Lab2.Models;
 
-namespace Isaila_Cristina_Lab2.Pages
+namespace Isaila_Cristina_Lab2.Pages.Categories
 {
     public class CreateModel : PageModel
     {
@@ -25,7 +25,7 @@ namespace Isaila_Cristina_Lab2.Pages
         }
 
         [BindProperty]
-        public Author Authors { get; set; } = default!;
+        public Category Category { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
@@ -35,7 +35,7 @@ namespace Isaila_Cristina_Lab2.Pages
                 return Page();
             }
 
-            _context.Authors.Add(Authors);
+            _context.Category.Add(Category);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");
