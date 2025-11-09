@@ -15,6 +15,7 @@ namespace Isaila_Cristina_Lab2.Models
         public Publisher? Publisher { get; set; }  // Navigation property
         public int? AuthorID { get; set; }
         public Author? Author { get; set; }    // Navigation property
+        public ICollection<Borrowing>? Borrowings { get; set; }
         public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }
